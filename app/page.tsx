@@ -2,34 +2,28 @@
 import { useState } from 'react';
 
 export default function Home() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    topic: '',
-    message: '',
-  });
-  const [status, setStatus] = useState('');
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus('Sending...');
-
-  try {
-    const response = await fetch('/api/send-postcard', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    });
-    if (response.ok) {
-      setStatus('Postcard sent successfully!');
-      setFormData({ name: '', email: '', topic: '', message: '' });
-    } else {
-      setStatus('Failed to send postcard. Please try again later.');
-    } 
-  } catch (error) {
-    setStatus('An error occurred. Please try again later.');  
-  }
-  };
+  const galleryItems = [
+    {
+      title: "Projects",
+      image: "/images/projects.jpg",
+      link: "/projects"
+    },
+    {
+      title: "About Me",
+      image: "/images/about.jpg",
+      link: "/about"
+    },
+    {
+      title: "Blog",
+      image: "/images/blog.jpg",
+      link: "/blog"
+    },
+    {
+      title: "Contact",
+      image: "/images/contact.jpg",
+      link: "/contact"
+    }
+  ]
 return (
     <main className="max-w-6xl mx-auto px-4 py-10">
       {/* Colored title box */}
@@ -49,7 +43,30 @@ return (
       I would love to know what stands out to you :)  
       </p>
       </div>
-   
+
+      {/* Gallery Section */}
+    <section className="mt-12">
+        <h2 className="text-3xl font-bold mb-6">Explore</h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {galleryItems.map((item) => (
+            <a 
+              key={item.title}
+              href={item.link}
+              className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-shadow"
+            >
+              <img 
+                src={item.image}
+                alt={item.title}
+                className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition-all flex items-center justify-center">
+                <h3 className="text-white text-2xl font-bold">{item.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
   </main>
   )
 }
