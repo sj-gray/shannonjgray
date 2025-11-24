@@ -24,10 +24,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body>
+      <header className="bg-[#212509] shadow-md w-full">
+        <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+          <h1 className="text-2xl text-[#E2E4DD]">SJG</h1>
+          <div className="flex gap-6">
+            <a href="/" className="text-[#E2E4DD] hover:text-[#C0D10A]">Home</a>
+            <a href="/about" className="text-[#E2E4DD] hover:text-[#E34922]">Personal Projects</a>
+            <a href="/contact" className="text-[#E2E4DD] hover:text-[#7BB2E3]">PhD Work</a>
+            </div>
+          </nav>
+        </header> 
+        {/* This is where page.tsx content gets inserted */}
+        <main>{children}</main>
+
+        <footer className="bg-gray-200 w-full py-4 mt-8">
+          <div className="max-w-7xl mx-auto px-4 text-center">
+            &copy; {new Date().getFullYear()} Shannon J. Gray. All rights reserved.
+          </div>
+        </footer>
       </body>
     </html>
   );
